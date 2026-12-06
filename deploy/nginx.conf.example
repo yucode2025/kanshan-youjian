@@ -1,0 +1,61 @@
+# 看山有见同站部署 Nginx 示例配置
+# 拓扑：Nginx 直服 web/dist 静态产物并反代 /api 到回环 Fastify（127.0.0.1:3001），
+#       前后端同源以满足知乎 OAuth 的 HttpOnly Cookie 要求；SSE 流式追问显式关闭代理缓冲。
+# 使用：复制为站点配置后替换 server_name 与证书路径，nginx -t 验证生效。
+
+# :80 全量 301 到 HTTPS（spec 5.5：HTTPS 强制）
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com;  # TODO: 替换为部署域名
+    return 301 https://$host$request_uri;
+}
+
+server {
+    # Debian 12 自带 Nginx 1.22 使用 listen 参数开启 HTTP/2；独立 http2 on; 需 1.25.1+
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name example.com;  # TODO: 替换为部署域名
+
+    # TLS 证书由部署者自备（spec 1.4），如 Let's Encrypt：
+    # sudo certbot --nginx -d example.com
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    root /opt/kanshan/web/dist;
+    index index.html;
+
+    # gzip 静态资源
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # 带内容指纹的静态资源：长缓存 + immutable
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # index.html 不缓存，保证发版即刻生效
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # SPA 路由回退：前端路由（/topic/:id、/explore 等）回退到 index.html
+    location / {
+        try_files $uri /index.html;
+    }
+
+    # 后端反代：API、运营后台、内部接口、健康检查
+    # proxy_buffering off 是 SSE 流式追问（/api/topics/:id/chat）直通的关键
+    location ~ ^/(api|admin|admin\.js|admin\.css|internal|health|t)(/|$) {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 90s;
+    }
+}

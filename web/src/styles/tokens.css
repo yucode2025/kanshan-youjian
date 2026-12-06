@@ -1,0 +1,102 @@
+/* ==========================================================================
+   看山有见 · 统一设计令牌（与根目录 DESIGN.md 及重构样稿保持唯一真相源）
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 中性色：统一收敛为“暖纸”一族 */
+  --paper: #faf9f6;
+  --surface: #fffefa;
+  --sunken: #f2f1eb;
+  --line: #e4e2d8;
+  --line-strong: #cfcdc1;
+  --ink: #1f231f;
+  --ink-2: #5b6056;
+  /* 三级文字（占位符、次要标识）在纸面上对比度 4.56:1，满足 WCAG AA */
+  --ink-3: #6f7468;
+
+  /* 品牌强调色：知乎蓝（纸面对比度 5.8:1） */
+  --blue: #005bd1;
+  --blue-hover: #0048ab;
+  --wash: #eaf2ff;
+  --wash-line: #c7dcfb;
+
+  /* 语义色 */
+  --memory: #8a5a12;
+  --memory-wash: #fbf3e3;
+  --memory-line: #ecd9b5;
+  --success: #2a7349;
+  --success-wash: #e9f3ec;
+  --danger: #b3261e;
+  --danger-hover: #96201a;
+  --danger-wash: #fbeceb;
+  --danger-line: #f0cfcc;
+  --hot: #a8491a;
+  --hot-wash: #fbeee6;
+  --hot-line: #f0d7ca;
+
+  /* 观点光谱：按立场维度取色（支持=绿，看情况=琥珀，反对=玫红） */
+  --axis-for: #2f7a5a;
+  --axis-for-2: #5a9a80;
+  --axis-mixed: #966709;
+  --axis-mixed-2: #b5821f;
+  --axis-against: #b0486a;
+  --axis-against-2: #c9718f;
+
+  /* 字体：内容阅读用宋体，交互控件用黑体 */
+  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  /* 字号 7 级（正文 >= 14px，辅助 >= 12px；clamp 最大/最小比 <= 2.5 保证缩放可达） */
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + .8vw, 1.5rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --fs-3xl: clamp(2rem, 1.1rem + 3.8vw, 3.25rem);
+
+  /* 圆角 4 级 */
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+
+  /* 间距（4pt 栅格） */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* 动效 */
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --press: 130ms;
+  --fast: 150ms;
+  --dur-enter: 200ms;
+  --dur-exit: 150ms;
+
+  /* 布局契约 */
+  --measure: 34em;
+  --rail: 13.75rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --toast-offset: 1.5rem;
+
+  /* 运行时样式契约：web/src/utils.ts (stanceHex) 与 Canvas 分享海报直接读取 */
+  --ui-paper: var(--paper);
+  --ui-surface: var(--surface);
+  --ui-ink: var(--ink);
+  --ui-muted: var(--ink-2);
+  --ui-accent: var(--blue);
+  --ui-wash: var(--wash);
+  --ui-serif: var(--serif);
+  --ui-sans: var(--sans);
+  --stance-1: var(--axis-for);
+  --stance-2: var(--axis-mixed);
+  --stance-3: var(--axis-against);
+  --stance-4: var(--axis-for-2);
+  --stance-5: var(--axis-mixed-2);
+}

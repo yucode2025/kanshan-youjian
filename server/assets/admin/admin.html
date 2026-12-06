@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1930" />
+  <title>看山有见 · 运营后台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <main id="login-page" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 19 7-10 4 6 2.5-3 4.5 7H3Z"/><circle cx="17" cy="6" r="1.5"/></svg></span>
+        <span>看山有见</span>
+      </div>
+      <h1>运营后台登录</h1>
+      <p class="sub">请使用管理员、编辑或只读账号登录。</p>
+      <div id="login-msg" class="msg" role="status"></div>
+      <form id="login-form">
+        <div class="form-row"><label for="login-user">账号</label><input id="login-user" autocomplete="username" autocapitalize="off" required /></div>
+        <div class="form-row"><label for="login-pass">密码</label><input id="login-pass" type="password" autocomplete="current-password" required /></div>
+        <button type="submit" class="btn primary block" id="login-btn">登录</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="app-page" class="workspace hidden">
+    <a class="skip-link" href="#admin-main">跳到主要内容</a>
+    <aside class="rail">
+      <div class="rail-brand brand-lockup">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 19 7-10 4 6 2.5-3 4.5 7H3Z"/><circle cx="17" cy="6" r="1.5"/></svg></span>
+        <span>看山有见<small>运营后台</small></span>
+      </div>
+      <nav class="rail-nav" aria-label="后台导航">
+        <div class="nav-group">
+          <p class="nav-caption" aria-hidden="true">工作台</p>
+          <a class="nav-link" href="#dashboard" data-view-link="dashboard"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg>运营总览</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-caption" aria-hidden="true">内容</p>
+          <a class="nav-link" href="#topics" data-view-link="topics" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M7 8h6m-6 4h4"/></svg>话题管理</a>
+          <a class="nav-link" href="#create" data-view-link="create" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>新建话题</a>
+          <a class="nav-link" href="#overview" data-view-link="overview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15.5h12M6 12V8m4 4V5m4 7V9"/></svg>数据与状态</a>
+          <a class="nav-link" href="#users" data-view-link="users"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="6.5" r="2.5"/><path d="M2.5 16v-1a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v1M14 5v4m-2-2h4"/></svg>用户管理</a>
+        </div>
+        <div class="nav-group" id="admin-nav" hidden>
+          <p class="nav-caption" aria-hidden="true">运营与系统</p>
+          <a class="nav-link" href="#automation" data-view-link="automation" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v2m0 10v2M3 10h2m10 0h2M5 5l1.4 1.4m7.2 7.2L15 15M5 15l1.4-1.4m7.2-7.2L15 5"/><circle cx="10" cy="10" r="2.5"/></svg>自动运营</a>
+          <a class="nav-link" href="#config" data-view-link="config" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>系统配置</a>
+          <a class="nav-link" href="#accounts" data-view-link="accounts" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="2.5"/><path d="M5 15.5v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/></svg>后台账号</a>
+          <a class="nav-link" href="#logs" data-view-link="logs" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h8a1 1 0 0 1 1 1v11H5V5a1 1 0 0 1 1-1Zm2 4h4m-4 4h4"/></svg>操作日志</a>
+          <a class="nav-link" href="#audit" data-view-link="audit" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 16 6v4c0 3.5-2.5 5.8-6 7-3.5-1.2-6-3.5-6-7V6l6-3Z"/><path d="m7 10 2 2 4-4"/></svg>认证审计</a>
+        </div>
+      </nav>
+      <a class="rail-site" href="/" target="_blank" rel="noopener" title="在新标签页打开用户端首页">打开用户端首页 <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <div class="workspace-body">
+      <header class="topbar">
+        <p class="breadcrumb">工作台 <span aria-hidden="true">/</span> <strong id="view-name">运营总览</strong></p>
+        <div class="header-tools">
+          <button type="button" class="btn ghost sm" id="refresh-all-btn" title="重新读取后台数据">刷新数据</button>
+          <div class="user-chip">
+            <div class="avatar" id="chip-avatar" aria-hidden="true">?</div>
+            <span class="name" id="chip-name">-</span>
+            <span class="role" id="chip-role">-</span>
+          </div>
+          <button type="button" class="btn ghost sm" id="logout-btn">退出</button>
+        </div>
+      </header>
+
+      <main id="admin-main" class="main-content" tabindex="-1">
+        <div id="msg" class="msg global-msg" role="status"></div>
+
+        <section class="view" data-view="dashboard" aria-labelledby="dashboard-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">KANSHAN CONSOLE</p><h1 id="dashboard-title" tabindex="-1">今天，运营一目了然</h1><p>聚合内容待办、接入状态与近期操作，让每一次发布都有依据。</p></div><span class="date-label" id="dashboard-date"></span></div>
+          <section class="metrics-grid" aria-label="核心运营数据">
+            <button class="metric-card accent" type="button" data-dashboard-filter="draft"><span class="metric-label">待审核话题</span><strong id="dash-drafts">—</strong><span class="metric-foot">前往审核队列 <span aria-hidden="true">→</span></span></button>
+            <a class="metric-card" href="#topics"><span class="metric-label">公共话题</span><strong id="dash-public-topics">—</strong><span class="metric-foot">管理全部公共内容 <span aria-hidden="true">→</span></span></a>
+            <a class="metric-card" href="#users"><span class="metric-label">站内用户</span><strong id="dash-users">—</strong><span class="metric-foot">管理用户与会话 <span aria-hidden="true">→</span></span></a>
+            <a class="metric-card" href="#overview"><span class="metric-label">累计分享</span><strong id="dash-shares">—</strong><span class="metric-foot">匿名分享快照 <span aria-hidden="true">→</span></span></a>
+          </section>
+          <div class="dashboard-grid">
+            <section class="panel dashboard-queue" aria-labelledby="dash-queue-title">
+              <div class="panel-head"><div><h2 id="dash-queue-title" class="panel-title">内容待办</h2><p class="panel-desc">优先处理待审核、审核中和需要复核的公共话题。</p></div><a class="text-link" href="#topics">全部话题 <span aria-hidden="true">→</span></a></div>
+              <div id="dashboard-queue-list" class="queue-list"><p class="empty">正在读取内容待办…</p></div>
+            </section>
+            <section class="panel" aria-labelledby="dash-services-title">
+              <div class="panel-head"><div><h2 id="dash-services-title" class="panel-title">服务能力</h2><p class="panel-desc">配置状态不代表真实联调通过。</p></div><a class="text-link" id="dash-config-link" href="#config" hidden>去配置 <span aria-hidden="true">→</span></a></div>
+              <div id="dashboard-services" class="service-list"><p class="empty">正在读取服务状态…</p></div>
+            </section>
+          </div>
+          <section class="panel" aria-labelledby="dash-activity-title">
+            <div class="panel-head"><div><h2 id="dash-activity-title" class="panel-title">最近操作</h2><p class="panel-desc">记录话题、账号与配置的变更，不包含密钥。</p></div><a class="text-link" id="dash-logs-link" href="#logs" hidden>操作日志 <span aria-hidden="true">→</span></a></div>
+            <div id="dashboard-activity" class="activity-list"><p class="empty">正在读取最近操作…</p></div>
+          </section>
+        </section>
+
+        <section class="view" data-view="topics" aria-labelledby="topics-title">
+          <div class="page-heading">
+            <div><h1 id="topics-title" tabindex="-1">话题管理</h1><p>查看公共话题、核对来源和处理待审草稿。</p></div>
+            <a class="btn primary" id="create-shortcut" href="#create" hidden>新建话题</a>
+          </div>
+
+          <details class="panel refresh-panel" id="refresh-panel" hidden>
+            <summary><span class="summary-title">从知乎热榜生成草稿</span><span class="summary-note">最多 3 条，生成后不会自动发布</span></summary>
+            <div class="refresh-body">
+              <p class="panel-desc">先确认已获内容存储授权。生成后，在列表中打开草稿，逐条核对观点、来源和分类。</p>
+              <form id="refresh-form" class="refresh-form">
+                <div class="form-row">
+                  <label for="refresh-category">话题分类</label>
+                  <select id="refresh-category">
+                    <option>社会观察</option><option>职场成长</option><option>科技 AI</option><option>求学深造</option>
+                    <option>湾区生活</option><option>心理健康</option><option>财经理财</option><option>文化历史</option>
+                  </select>
+                </div>
+                <label class="check-row"><input id="refresh-authorized" type="checkbox" required /> 已获得知乎内容存储授权</label>
+                <button type="submit" class="btn primary" id="refresh-btn">生成待审草稿</button>
+              </form>
+              <p id="refresh-result" class="inline-result" role="status"></p>
+            </div>
+          </details>
+
+          <section class="panel table-panel" aria-labelledby="topic-list-title">
+            <div class="panel-head"><h2 id="topic-list-title" class="panel-title">公共话题</h2><p class="hint" id="topic-count" role="status">正在加载话题…</p></div>
+            <div class="table-toolbar">
+              <div class="filters" role="group" aria-label="按状态筛选">
+                <button type="button" class="filter" data-topic-filter="all" aria-pressed="true">全部 <span data-topic-count="all">—</span></button>
+                <button type="button" class="filter" data-topic-filter="draft" aria-pressed="false">待审核 <span data-topic-count="draft">—</span></button>
+                <button type="button" class="filter" data-topic-filter="published" aria-pressed="false">已发布 <span data-topic-count="published">—</span></button>
+                <button type="button" class="filter" data-topic-filter="blocked" aria-pressed="false">已屏蔽 <span data-topic-count="blocked">—</span></button>
+              </div>
+              <div class="table-search">
+                <label class="sr-only" for="topic-search">搜索公共话题</label>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.5"/><path d="m12 12 4 4"/></svg>
+                <input class="input" type="search" id="topic-search" placeholder="输入标题、分类或 ID" />
+              </div>
+            </div>
+            <div class="table-wrap" id="topic-table-wrap">
+              <table class="topic-table" role="table" aria-labelledby="topic-list-title">
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">话题</th><th scope="col" role="columnheader">状态</th><th scope="col" role="columnheader">来源</th><th scope="col" role="columnheader">模型审核</th><th scope="col" role="columnheader" class="updated">更新时间</th><th scope="col" role="columnheader">操作</th></tr></thead>
+                <tbody id="topic-list" role="rowgroup"></tbody>
+              </table>
+            </div>
+            <p id="topic-empty" class="empty hidden">暂无公共话题。</p>
+          </section>
+        </section>
+
+        <section class="view" data-view="overview" aria-labelledby="overview-title" hidden>
+          <div class="page-heading"><div><h1 id="overview-title" tabindex="-1">数据与状态</h1><p>查看本站累计数据及上游接入的配置状态。</p></div></div>
+          <section class="panel" aria-labelledby="metrics-title">
+            <div class="panel-head"><h2 id="metrics-title" class="panel-title">累计数据</h2><span class="hint">话题总数包含站内探索</span></div>
+            <dl id="stats" class="stats">
+              <div class="stat"><dt>用户</dt><dd id="s-users">—</dd></div>
+              <div class="stat"><dt>话题总数</dt><dd id="s-topics">—</dd></div>
+              <div class="stat"><dt>已发布话题</dt><dd id="s-published">—</dd></div>
+              <div class="stat"><dt>想法记录</dt><dd id="s-stances">—</dd></div>
+              <div class="stat"><dt>追问数</dt><dd id="s-messages">—</dd></div>
+            </dl>
+          </section>
+          <section class="panel" aria-labelledby="system-state-title">
+            <div class="panel-head"><div><h2 id="system-state-title" class="panel-title">上游接入</h2><p class="panel-desc">配置状态不等于连通性。需通过联调确认权限和返回字段。</p></div><a id="config-shortcut" href="#config" class="btn ghost sm" hidden>系统配置</a></div>
+            <dl id="health-list" class="health-list">
+              <div><dt>知乎开放平台</dt><dd id="h-zhihu">读取中</dd></div>
+              <div><dt>知乎登录</dt><dd id="h-oauth">读取中</dd></div>
+              <div><dt>自配模型</dt><dd id="h-model">读取中</dd></div>
+              <div><dt>审核模型</dt><dd id="h-review-model">读取中</dd></div>
+              <div><dt>热榜刷新计划（北京时间）</dt><dd id="h-daily">读取中</dd></div>
+              <div><dt>知乎话题自动发布</dt><dd id="h-auto-publish">读取中</dd></div>
+              <div><dt>最近自动发布</dt><dd id="h-last-auto">读取中</dd></div>
+            </dl>
+          </section>
+        </section>
+
+        <section class="view" data-view="create" aria-labelledby="create-title-heading" hidden>
+          <div class="page-heading"><div><h1 id="create-title-heading" tabindex="-1">新建话题</h1><p>填写背景、观点和来源，再保存为待审核草稿。</p></div><a class="btn ghost" href="#topics">返回话题列表</a></div>
+          <p id="create-hint" class="note" hidden>编辑只能保存草稿。已审核的草稿由管理员发布。</p>
+          <form id="create-form" class="form-stack">
+            <section class="panel" aria-labelledby="create-basic-title">
+              <div class="panel-head"><h2 id="create-basic-title" class="panel-title">话题信息</h2></div>
+              <div class="two">
+                <div class="form-row"><label for="create-id">话题 ID</label><input id="create-id" name="id" required pattern="[a-zA-Z0-9_\-]+" aria-describedby="create-id-hint" /><p id="create-id-hint" class="field-hint">唯一标识，使用字母、数字、下划线或连字符。</p></div>
+                <div class="form-row"><label for="create-category">分类</label><select id="create-category" name="category">
+                  <option>职场成长</option><option>科技 AI</option><option>求学深造</option><option>社会观察</option>
+                  <option>湾区生活</option><option>心理健康</option><option>财经理财</option><option>文化历史</option>
+                </select></div>
+              </div>
+              <div class="form-row"><label for="create-title">话题标题</label><input id="create-title" name="title" required /></div>
+              <div class="form-row"><label for="create-hook">列表摘要</label><textarea id="create-hook" name="hook" required rows="2"></textarea></div>
+              <div class="form-row"><label for="create-intro">话题背景</label><textarea id="create-intro" name="intro" required rows="3"></textarea></div>
+              <div class="two">
+                <div class="form-row"><label for="create-heat">热度说明</label><input id="create-heat" name="heat" value="演示" /></div>
+                <div class="form-row"><label for="create-answers">参考回答数</label><input id="create-answers" name="answerCount" type="number" value="0" min="0" /></div>
+              </div>
+              <div class="form-row"><label for="create-suggestions">追问建议 <span class="hint">每行一条</span></label><textarea id="create-suggestions" name="suggestions" rows="2" placeholder="这些观点各自的依据是什么？"></textarea></div>
+            </section>
+            <section class="panel" aria-labelledby="create-views-title">
+              <div class="panel-head"><div><h2 id="create-views-title" class="panel-title">观点与来源</h2><p class="panel-desc">至少 2 条观点。样本权重之和为 100% ，不等于全站支持率。</p></div><button type="button" class="btn ghost sm" id="add-stance-btn">添加观点</button></div>
+              <p id="create-weight" class="hint">权重合计：0 / 100%</p>
+              <div id="stances" class="stance-list"></div>
+            </section>
+            <section class="panel" aria-labelledby="create-publish-title">
+              <div class="panel-head"><h2 id="create-publish-title" class="panel-title">来源与发布</h2></div>
+              <div class="two">
+                <div class="form-row"><label for="provenance-select">内容来源</label><select id="provenance-select" name="provenance"><option value="demo">演示样例</option><option value="zhihu">知乎真实内容</option></select></div>
+                <div class="form-row"><label for="status-select">初始状态</label><select id="status-select" name="status"><option value="draft">待审核草稿</option><option value="published" id="status-published-opt">直接发布</option></select></div>
+              </div>
+              <div class="form-row hidden" id="storage-row"><label class="check-row"><input type="checkbox" name="storageAuthorized" /> 已获知乎内容存储授权</label></div>
+              <div class="form-foot"><button type="submit" class="btn primary" id="create-btn">保存草稿</button></div>
+            </section>
+          </form>
+        </section>
+
+        <section class="view" data-view="users" aria-labelledby="users-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h1 id="users-title" tabindex="-1">用户管理</h1><p>管理账号与访问会话；默认不展示笔记、追问正文等私人内容。</p></div><button type="button" class="btn ghost" id="users-refresh">刷新用户</button></div>
+          <dl class="user-summary" aria-label="用户统计"><div><dt>全部用户</dt><dd id="users-total">—</dd></div><div><dt>注册账号</dt><dd id="users-registered">—</dd></div><div><dt>游客</dt><dd id="users-guests">—</dd></div><div><dt>有效会话</dt><dd id="users-active">—</dd></div><div><dt>知乎绑定</dt><dd id="users-zhihu">—</dd></div></dl>
+          <section class="panel table-panel" aria-labelledby="users-list-title">
+            <div class="panel-head"><div><h2 id="users-list-title" class="panel-title">用户列表</h2><p class="panel-desc">最多显示最近活跃的 200 位用户。</p></div><span class="hint" id="users-count" role="status">正在加载…</span></div>
+            <div class="table-toolbar"><div class="filters" role="group" aria-label="按用户类型筛选"><button type="button" class="filter" data-user-filter="all" aria-pressed="true">全部</button><button type="button" class="filter" data-user-filter="registered" aria-pressed="false">注册账号</button><button type="button" class="filter" data-user-filter="guest" aria-pressed="false">游客</button><button type="button" class="filter" data-user-filter="zhihu" aria-pressed="false">知乎绑定</button><button type="button" class="filter" data-user-filter="active" aria-pressed="false">有效会话</button></div><div class="table-search"><label class="sr-only" for="user-search">搜索用户</label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.5"/><path d="m12 12 4 4"/></svg><input class="input" type="search" id="user-search" placeholder="昵称、账号或用户 ID" maxlength="80" /></div></div>
+            <div class="table-wrap"><table class="users-table" aria-labelledby="users-list-title"><thead><tr><th scope="col">用户</th><th scope="col">账号类型</th><th scope="col">互动统计</th><th scope="col">最近活跃</th><th scope="col">会话</th><th scope="col">操作</th></tr></thead><tbody id="users-list"></tbody></table></div>
+            <p id="users-empty" class="empty hidden">没有符合条件的用户。</p>
+          </section>
+        </section>
+
+        <section class="view" data-view="config" aria-labelledby="config-title" hidden>
+          <div class="page-heading"><div><h1 id="config-title" tabindex="-1">系统配置</h1><p>管理接口凭证，验证上游连接，或清理已失效的游客记录。</p></div></div>
+          <section class="panel" aria-labelledby="credentials-title">
+            <div class="panel-head"><div><h2 id="credentials-title" class="panel-title">内容、模型与账号授权</h2><p class="panel-desc">按组保存或一次保存全部。页面显示后台已保存的接口地址、模型和回调地址。密钥只显示配置状态，留空会保留已保存的密钥。</p></div><button type="button" class="btn primary" data-save-config>保存全部配置</button></div>
+            <div id="config-key-warning" class="msg err hidden" role="status">服务器未配置 KANSHAN_SECRET_KEY，无法加密保存密钥。请生成独立的 64 位十六进制主密钥，添加到 /etc/kanshan/kanshan.env 后重启服务；不要复用任何平台密钥。</div>
+            <div id="config-list" class="config-list"></div>
+            <div class="config-save-bar"><div><strong>填写完成后，一次提交</strong><p class="hint">只保存已填写的项目；整组校验失败时不会保存任何修改。</p><p id="config-feedback" class="inline-result" role="status" aria-live="polite"></p></div><button type="button" class="btn primary" data-save-config>保存全部配置<span id="config-pending-count"></span></button></div>
+          </section>
+
+        <section class="view" data-view="automation" aria-labelledby="automation-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CONTENT PIPELINE</p><h1 id="automation-title" tabindex="-1">自动运营</h1><p>管理热榜生成、独立审核和发布策略；每一步都可追溯。</p></div><a class="btn ghost" href="#topics">查看内容队列</a></div>
+          <ol class="pipeline-steps" aria-label="内容发布流程"><li><span>01</span><strong>知乎热榜</strong><small>检索与生成草稿</small></li><li><span>02</span><strong>独立审核</strong><small>检查来源和归纳</small></li><li><span>03</span><strong>发布上线</strong><small>人工或规则发布</small></li></ol>
+          <section class="panel" aria-labelledby="operations-title">
+            <div class="panel-head"><div><h2 id="operations-title" class="panel-title">自动运营</h2><p class="panel-desc">保存即生效。发布失败或未通过审核时，首页保留上次发布的内容。</p></div><span class="hint" id="operations-source"></span></div>
+            <dl class="health-list" id="operations-capabilities"></dl>
+            <p id="operations-last-run" class="hint"></p>
+            <form id="operations-form" hidden>
+              <fieldset class="ops-fieldset"><legend>内容授权</legend>
+                <label class="check-row"><input type="checkbox" name="storageAuthorized" /> 我已确认有权存储此次接入的知乎内容</label>
+                <label class="check-row"><input type="checkbox" name="reviewSharingAuthorized" /> 我已确认可向当前审核模型服务发送知乎摘录</label>
+              </fieldset>
+              <fieldset class="ops-fieldset"><legend>自动化设置</legend>
+                <label class="check-row"><input type="checkbox" name="enabled" /> 按时从知乎热榜生成草稿</label>
+                <label class="check-row"><input type="checkbox" name="reviewEnabled" /> 将草稿交给独立模型审核</label>
+                <label class="check-row"><input type="checkbox" name="autoPublish" /> 自动发布符合来源规则、且审核通过的定时草稿</label>
+                <div class="two">
+                  <div class="form-row"><label for="operations-mode">运行方式</label><select id="operations-mode" name="scheduleMode"><option value="fixed">每天固定时段</option><option value="interval">每隔 X 分钟</option></select></div>
+                  <div class="form-row"><label for="operations-count">每批最多生成几条</label><input id="operations-count" name="count" type="number" min="1" max="3" required /></div>
+                </div>
+                <div class="form-row" id="operations-fixed-row"><label for="operations-at">运行时段（北京时间）</label><input id="operations-at" name="at" placeholder="08:00,12:00,18:00" maxlength="64" required aria-describedby="operations-at-hint" /><p id="operations-at-hint" class="hint">24 小时制，最多三个时段，用英文逗号分隔。</p></div>
+                <div class="form-row" id="operations-interval-row" hidden><label for="operations-interval">运行间隔（分钟）</label><input id="operations-interval" name="intervalMinutes" type="number" min="5" max="1440" step="1" required disabled aria-describedby="operations-interval-hint" /><p id="operations-interval-hint" class="hint">5–1440 分钟。上一批未完成时不会重复启动；关闭时不累计待跑批次。</p></div>
+                <div class="form-row"><label for="operations-category">默认话题分类</label><select id="operations-category" name="category"><option>社会观察</option><option>职场成长</option><option>科技 AI</option><option>求学深造</option><option>湾区生活</option><option>心理健康</option><option>财经理财</option><option>文化历史</option></select></div>
+              </fieldset>
+              <div class="actions"><button type="submit" class="btn primary" id="operations-save">保存运营设置</button><button type="button" class="btn ghost" id="operations-review-check">测试审核接口</button><a class="btn ghost" href="#topics">前往生成试审草稿</a></div>
+            </form>
+            <p class="inline-result" id="operations-feedback" role="status"></p>
+          </section>
+        </section>
+
+          <section class="panel" aria-labelledby="tools-title" id="maintenance-tools">
+            <div class="panel-head"><div><h2 id="tools-title" class="panel-title">联调与数据清理</h2><p class="panel-desc">这些操作与保存配置分开执行，不会在保存时自动触发。</p></div></div>
+            <div class="config-tools">
+              <div class="config-item">
+                <div><h3 class="name">上游联调自检</h3><p class="desc">基础联调检查知乎热榜、搜索、来源字段及模型连接，不生成内容。完整联调额外生成一次观点和一次追问，会消耗少量模型额度。未配置的项目会标记为“跳过”，不代表通过。</p></div>
+                <div class="actions"><button type="button" class="btn sm ghost" data-check="basic">基础联调</button><button type="button" class="btn sm ghost" data-check="full">完整联调</button></div>
+                <ul id="upstream-results" class="check-results" aria-live="polite"></ul>
+              </div>
+              <div class="config-item">
+                <div><h3 class="name">过期游客清理</h3><p class="desc" id="guest-cleanup-desc">先预览范围，再手动执行。只清理未注册、未绑定知乎且会话已过期的游客，不删除注册用户，也不影响当前有效会话。</p></div>
+                <div class="actions"><button type="button" class="btn sm ghost" data-cleanup="preview">预览清理范围</button><button type="button" class="btn sm danger" data-cleanup="apply" disabled>执行清理</button></div>
+                <p id="guest-cleanup-result" class="inline-result" role="status"></p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view="accounts" aria-labelledby="accounts-title" hidden>
+          <div class="page-heading"><div><h1 id="accounts-title" tabindex="-1">后台账号</h1><p>管理运营账号，给成员分配管理员、编辑或只读权限。</p></div></div>
+          <section class="panel table-panel" aria-labelledby="accounts-list-title">
+            <div class="panel-head"><h2 id="accounts-list-title" class="panel-title">成员列表</h2></div>
+            <div class="table-wrap" tabindex="0" aria-label="后台账号列表，可横向滚动">
+              <table aria-labelledby="accounts-list-title"><thead><tr><th scope="col">账号</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col">创建时间</th><th scope="col">最后登录</th><th scope="col">操作</th></tr></thead><tbody id="admins-list"></tbody></table>
+            </div>
+            <p id="admins-empty" class="empty hidden">暂无后台账号。</p>
+          </section>
+          <section class="panel" aria-labelledby="new-account-title">
+            <div class="panel-head"><h2 id="new-account-title" class="panel-title">新建账号</h2></div>
+            <form id="admin-create-form" class="admin-create">
+              <div class="form-row"><label for="new-username">账号</label><input id="new-username" required minlength="2" maxlength="30" pattern="[a-zA-Z0-9_\-]+" placeholder="字母、数字、下划线或连字符" autocomplete="off" /></div>
+              <div class="form-row"><label for="new-password">初始密码</label><input id="new-password" type="password" required minlength="12" maxlength="100" placeholder="至少 12 位" autocomplete="new-password" /></div>
+              <div class="form-row"><label for="new-role">角色</label><select id="new-role"><option value="editor">编辑（创建草稿、管理状态）</option><option value="viewer">只读（仅查看）</option><option value="admin">管理员（发布和系统管理）</option></select></div>
+              <button type="submit" class="btn primary">创建账号</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" data-view="logs" aria-labelledby="logs-title" hidden>
+          <div class="page-heading"><div><h1 id="logs-title" tabindex="-1">操作日志</h1><p>追溯近期的话题、账号和系统配置变更。</p></div></div>
+          <section class="panel" aria-labelledby="logs-list-title">
+            <div class="panel-head"><h2 id="logs-list-title" class="panel-title">最近 100 条</h2></div>
+            <div id="logs-list" class="log-list"></div>
+          </section>
+        </section>
+
+        <section class="view" data-view="audit" aria-labelledby="audit-title" hidden>
+          <div class="page-heading"><div><h1 id="audit-title" tabindex="-1">认证审计</h1><p>查看后台与用户登录、绑定、注销等安全事件。</p></div><button type="button" class="btn ghost" id="audit-refresh">刷新记录</button></div>
+          <section class="panel" aria-labelledby="audit-list-title">
+            <div class="panel-head"><h2 id="audit-list-title" class="panel-title">认证事件</h2><span class="hint">仅管理员可见 · 不展示密码、令牌或 Cookie</span></div>
+            <div class="table-toolbar"><div class="filters" role="group" aria-label="按认证事件筛选"><button type="button" class="filter" data-audit-filter="all" aria-pressed="true">全部</button><button type="button" class="filter" data-audit-filter="login" aria-pressed="false">登录</button><button type="button" class="filter" data-audit-filter="failed" aria-pressed="false">失败与锁定</button><button type="button" class="filter" data-audit-filter="account" aria-pressed="false">账号变更</button></div><span class="hint" id="audit-count" role="status">正在加载…</span></div>
+            <div class="table-wrap"><table class="audit-table" aria-labelledby="audit-list-title"><thead><tr><th scope="col">时间</th><th scope="col">主体</th><th scope="col">事件</th><th scope="col">IP 地址</th><th scope="col">详情</th></tr></thead><tbody id="audit-list"></tbody></table></div>
+            <p id="audit-empty" class="empty hidden">暂无符合条件的认证事件。</p>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="preview-panel" class="review-dialog" aria-labelledby="preview-title">
+    <div class="dialog-layout">
+      <div class="dialog-head"><div><h2 id="preview-title">话题审核</h2><p>核对标题、观点权重与回答来源。</p></div><button type="button" class="btn ghost sm" id="preview-close" autofocus>关闭</button></div>
+      <div id="preview-body" class="preview-body">
+        <div id="preview-content"></div>
+        <section class="model-review" aria-labelledby="model-review-title">
+          <div class="model-review-head">
+            <div><h3 id="model-review-title">模型审核</h3><p class="hint" id="model-review-capability"></p></div>
+            <span class="badge review-badge" id="model-review-status" role="status"></span>
+          </div>
+          <p class="hint" id="model-auto-publication"></p>
+          <p class="hint">只有符合规则的定时草稿会自动发布；其他稿件可继续人工处理。</p>
+          <p class="model-review-meta" id="model-review-meta"></p>
+          <p class="model-review-summary" id="model-review-summary"></p>
+          <ul class="model-review-issues" id="model-review-issues" aria-label="模型发现的问题"></ul>
+          <p class="inline-result err" id="model-review-error"></p>
+          <div class="actions model-review-actions">
+            <button type="button" class="btn sm ghost" id="model-review-submit" hidden>送审</button>
+            <button type="button" class="btn sm ghost" id="model-review-refresh" hidden>刷新结果</button>
+          </div>
+          <p class="inline-result" id="model-review-feedback" role="status"></p>
+        </section>
+        <div id="preview-stances"></div>
+      </div>
+      <div class="dialog-foot preview-actions"><p id="preview-feedback" class="inline-result" role="status"></p><button type="button" class="btn primary" id="preview-publish">确认审核并发布</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="password-dialog" class="password-dialog" aria-labelledby="password-title">
+    <form id="password-form" class="dialog-layout">
+      <div class="dialog-head"><div><h2 id="password-title">重置账号密码</h2><p id="password-account"></p></div><button type="button" class="btn ghost sm" id="password-close">取消</button></div>
+      <div class="dialog-body"><div class="form-row"><label for="reset-password">新密码</label><input id="reset-password" type="password" autocomplete="new-password" required minlength="12" maxlength="100" placeholder="至少 12 位" autofocus /></div><p id="password-feedback" class="inline-result" role="status"></p></div>
+      <div class="dialog-foot"><button type="submit" class="btn primary" id="password-submit">重置密码</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="user-detail-dialog" class="review-dialog" aria-labelledby="user-detail-title">
+    <div class="dialog-layout"><div class="dialog-head"><div><h2 id="user-detail-title">用户详情</h2><p>账号、互动统计与安全管理</p></div><button type="button" class="btn ghost sm" id="user-detail-close">关闭</button></div><div class="dialog-body preview-body" id="user-detail-content"></div><div class="dialog-foot"><button type="button" class="btn ghost" id="user-revoke">强制下线</button><button type="button" class="btn warn" id="user-unlink">解绑知乎</button><button type="button" class="btn danger" id="user-delete">删除用户</button></div></div>
+  </dialog>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

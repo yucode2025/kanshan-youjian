@@ -1,0 +1,26 @@
+{
+  "name": "kanshan-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --test test/*.test.js",
+    "seed:demo": "node --env-file-if-exists=.env src/seed-demo.js",
+    "topics:refresh": "node --env-file-if-exists=.env src/refresh-topics.js",
+    "selftest": "node --env-file-if-exists=.env src/selftest.js",
+    "guests:cleanup": "node --env-file-if-exists=.env src/cleanup-guests.js",
+    "check": "node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/config-check.js && node --check src/selftest.js && node --check src/daily-topics.js && node --check src/review-model.js && node --check src/topic-reviews.js && node --check src/operations-settings.js && node --check src/auto-publication.js && node --check src/refresh-topics.js && node --check src/user-auth.js && node --check src/jobs.js && node --check src/upstream-check.js && node --check src/guest-cleanup.js && node --check src/cleanup-guests.js && node --check assets/admin/admin.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "fastify": "^5.6.0",
+    "zod": "^4.1.0"
+  }
+}

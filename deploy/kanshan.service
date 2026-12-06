@@ -1,0 +1,39 @@
+# 看山有见后端 systemd 单元模板
+# 安装：sudo cp deploy/kanshan.service /etc/systemd/system/kanshan.service
+#       按实际路径修改 WorkingDirectory / EnvironmentFile，并确认 PATH 能找到 node
+#       sudo systemctl daemon-reload && sudo systemctl enable --now kanshan
+[Unit]
+Description=Kanshan Youjian backend (Fastify + node:sqlite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 建议以专用低权限用户运行：sudo useradd --system --home /var/lib/kanshan kanshan
+User=kanshan
+Group=kanshan
+WorkingDirectory=/opt/kanshan/server
+# 环境文件含密钥，必须 0600 且属主为运行用户：sudo chmod 0600 /etc/kanshan/kanshan.env
+EnvironmentFile=/etc/kanshan/kanshan.env
+# 生产模式显式声明：Environment= 优先级高于 EnvironmentFile，环境文件中不要再覆盖为 development。
+Environment=NODE_ENV=production
+# /usr/bin/env node 按此 PATH 解析；node 不在这些目录时修改本行并 daemon-reload
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+# 服务仅监听回环，由 Nginx 反代对外
+ExecStart=/usr/bin/env node src/index.js
+# 崩溃自动拉起：RestartSec=5 保证 60 秒内恢复监听；频率限制抑制崩溃风暴
+Restart=on-failure
+RestartSec=5
+StartLimitBurst=5
+StartLimitIntervalSec=300
+# 日志落盘（应用层已对授权头与 Cookie 脱敏）；生产建议改 journald 或直接落文件
+StandardOutput=append:/var/log/kanshan/app.log
+StandardError=append:/var/log/kanshan/app.log
+# 基础加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/kanshan /var/log/kanshan
+
+[Install]
+WantedBy=multi-user.target
