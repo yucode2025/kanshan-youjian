@@ -51,6 +51,7 @@ npm run dev            # 默认 http://127.0.0.1:3001
 
 # 终端 2：前端
 cd web
+npm install
 cp .env.example .env.local   # 取消注释 VITE_USE_API=1
 npm run dev                  # dev 服务器把 /api 代理到 3001
 ```
